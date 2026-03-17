@@ -11,7 +11,7 @@ public class Main {
         }
 
         try (FileWriter file = new FileWriter("results/result1.csv")) {
-            file.write("количество вершин; время; итерации; negativeCycle\n");
+            file.write("количество вершин; время; количество итераций; зациклен отрицателльный граф\n");
 
             for (int v = 100; v <= 10000; v += 150) {
                 Graph graph = Graph.buildGraph(v);
