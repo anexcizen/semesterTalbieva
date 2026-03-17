@@ -4,12 +4,12 @@ public class Graph {
     private long time;
     private boolean flagNegativeCycle;
     private int iteration;
-    private int vershins;
+    private int verticles;
     private List<Edge> edges;
     private List<List<Edge>> depList;
 
-    public int getVershins() {
-        return vershins;
+    public int getVerticles() {
+        return verticles;
     }
 
     public long getTime() {
@@ -29,7 +29,7 @@ public class Graph {
     }
 
     public Graph(int vershins) {
-        this.vershins = vershins;
+        this.verticles = vershins;
         this.edges = new ArrayList<>();
         this.depList = new ArrayList<>(vershins);
         for (int i = 0; i < vershins; i++) {
@@ -46,11 +46,11 @@ public class Graph {
     public void levitAlgorithm(int startVertex) {
         long startTime = System.nanoTime();
 
-        int[] dist = new int[vershins];
+        int[] dist = new int[verticles];
         Arrays.fill(dist, Integer.MAX_VALUE);
         dist[startVertex] = 0;
 
-        byte[] state = new byte[vershins];
+        byte[] state = new byte[verticles];
 
         Queue<Integer> M1 = new LinkedList<>();
         Deque<Integer> M2 = new ArrayDeque<>();
@@ -72,7 +72,7 @@ public class Graph {
             state[u] = 0;
 
             iteration++;
-            if (iteration > vershins * edges.size() * 2) {
+            if (iteration > verticles * edges.size() * 2) {
                 flagNegativeCycle = true;
                 break;
             }
